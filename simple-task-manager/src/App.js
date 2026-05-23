@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { addTask } from "./taskSlice";
+import { addTask, deleteTask } from "./taskSlice";
 import "./App.css";
 
 function App() {
@@ -17,6 +17,10 @@ function App() {
 
     dispatch(addTask(task));
     setTask("");
+  };
+
+  const handleDelete = (index) => {
+    dispatch(deleteTask(index));
   };
 
   return (
@@ -36,7 +40,16 @@ function App() {
 
       <ul>
         {tasks.map((item, index) => (
-          <li key={index}>{item}</li>
+          <li key={index}>
+            {item}
+
+            <button
+              className="delete-btn"
+              onClick={() => handleDelete(index)}
+            >
+              X
+            </button>
+          </li>
         ))}
       </ul>
     </div>
@@ -44,4 +57,3 @@ function App() {
 }
 
 export default App;
-
